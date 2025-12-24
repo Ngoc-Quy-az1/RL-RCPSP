@@ -1,0 +1,93 @@
+═══════════════════════════════════════════════════════════════
+    CÁC LỆNH CHẠY NHANH - RL-RCPSP với PPO và DQN
+═══════════════════════════════════════════════════════════════
+
+📁 Di chuyển vào thư mục:
+    cd RL-RCPSP
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1️⃣  TRAIN PPO RIÊNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    python ppo.py
+
+    → Model lưu tại: saves/set_XX_YY_ZZ.pt
+    → Logs tại: runs/set_XX_..._normal
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2️⃣  TRAIN DQN RIÊNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    python dqn.py
+
+    → Model lưu tại: saves/dqn_set_XX_YY_ZZ.pt
+    → Logs tại: runs/dqn_set_XX_..._normal
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3️⃣  CHẠY SONG SONG PPO VÀ DQN ⭐ (KHUYẾN NGHỊ)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    python train_parallel.py
+
+    → Train cả hai cùng lúc, tiết kiệm thời gian
+    → Nhấn Ctrl+C để dừng cả hai
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4️⃣  TEST MODEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # Test PPO
+    python test_rcpsp.py
+
+    # Test DQN
+    python test_dqn.py
+
+    # So sánh PPO và DQN
+    python compare_ppo_dqn.py
+    (Nhớ chỉnh đường dẫn models trong file trước khi chạy!)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5️⃣  XEM LOGS VỚI TENSORBOARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    tensorboard --logdir runs/
+
+    → Mở trình duyệt: http://localhost:6006
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  CẤU HÌNH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # Chỉnh hyperparameters PPO
+    Mở file: Params.py
+    - use_dataset: 'set_30', 'set_60', 'set_90', 'set_120', 'set_mix'
+    - total-timesteps: số timesteps để train
+    - num-envs: số environments song song
+    - learning-rate: learning rate
+
+    # Chỉnh hyperparameters DQN
+    Mở file: dqn.py
+    Tìm dictionary: dqn_args
+    - replay_buffer_size: kích thước replay buffer
+    - batch_size: batch size
+    - epsilon_start, epsilon_end, epsilon_decay: epsilon-greedy
+    - learning_rate: learning rate
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 TÀI LIỆU CHI TIẾT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    Xem file: HUONG_DAN_CHAY.md
+    (Hướng dẫn chi tiết bằng tiếng Việt)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  LƯU Ý
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    ✓ Đảm bảo đã giải nén PSPLIB_dataset.rar
+    ✓ Cần CUDA để train nhanh (không bắt buộc)
+    ✓ Nếu bị lỗi "out of memory", giảm num-envs
+    ✓ Training có thể mất vài giờ tùy vào dataset size
+
+
+═══════════════════════════════════════════════════════════════
+
